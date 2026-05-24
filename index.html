@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PREMONOID</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#d4d0c8;
+      color:#000000;
+      font-family:"Courier New", monospace;
+      padding:40px 20px;
+      line-height:1.7;
+      -webkit-font-smoothing:none;
+      text-rendering:geometricPrecision;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    /* ASCII */
+
+    .ascii{
+      text-align:center;
+      white-space:pre;
+      font-size:10px;
+      font-weight:900;
+      color:#000;
+      line-height:1.05;
+      margin-bottom:10px;
+      overflow-x:auto;
+    }
+
+    /* TYPING TEXT */
+
+    .tagline{
+      text-align:center;
+      font-size:18px;
+      margin-bottom:25px;
+      color:#000;
+    }
+
+    .cursor{
+      animation:blink 1s infinite;
+    }
+
+    @keyframes blink{
+      50%{
+        opacity:0;
+      }
+    }
+
+    /* HERO */
+
+    .hero{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .hero h1{
+      font-size:96px;
+      font-weight:900;
+      letter-spacing:6px;
+      margin-bottom:35px;
+      color:#000;
+    }
+
+    /* NAVBAR */
+
+    .menu-wrapper{
+      display:flex;
+      justify-content:center;
+      margin-top:20px;
+    }
+
+    .menu-box{
+
+      display:inline-flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:10px;
+
+      background:#c0c0c0;
+
+      padding:18px;
+
+      border-top:2px solid #ffffff;
+      border-left:2px solid #ffffff;
+      border-right:2px solid #000000;
+      border-bottom:2px solid #000000;
+
+    }
+
+    .menu-box button{
+
+      width:140px;
+      height:48px;
+
+      background:#c0c0c0;
+      color:#0000aa;
+
+      font-family:"Courier New", monospace;
+      font-size:15px;
+      font-weight:bold;
+
+      cursor:pointer;
+
+      border-top:2px solid #ffffff;
+      border-left:2px solid #ffffff;
+      border-right:2px solid #000000;
+      border-bottom:2px solid #000000;
+
+    }
+
+    .menu-box button:hover{
+      color:#0000cc;
+    }
+
+    .menu-box button:active{
+
+      border-top:2px solid #000000;
+      border-left:2px solid #000000;
+      border-right:2px solid #ffffff;
+      border-bottom:2px solid #ffffff;
+
+      transform:translate(2px,2px);
+
+    }
+
+
+    /* SIDEBAR */
+
+    .sidebar{
+
+      position:fixed;
+
+      top:0;
+      left:-280px;
+
+      width:280px;
+      height:100vh;
+
+      background:#c0c0c0;
+
+      padding:30px 20px;
+
+      transition:0.3s ease;
+
+      border-right:3px solid #000;
+
+      z-index:999;
+
+      overflow-y:auto;
+
+    }
+
+    .sidebar.active{
+      left:0;
+    }
+
+    .sidebar-title{
+      font-size:22px;
+      font-weight:bold;
+      margin-bottom:25px;
+      color:#000;
+    }
+
+    .sidebar button{
+
+      width:100%;
+      height:50px;
+
+      margin-bottom:15px;
+
+      background:#c0c0c0;
+      color:#0000aa;
+
+      font-family:"Courier New", monospace;
+      font-size:15px;
+      font-weight:bold;
+
+      cursor:pointer;
+
+      border-top:2px solid #ffffff;
+      border-left:2px solid #ffffff;
+      border-right:2px solid #000000;
+      border-bottom:2px solid #000000;
+
+    }
+
+    .sidebar button:active{
+
+      border-top:2px solid #000000;
+      border-left:2px solid #000000;
+      border-right:2px solid #ffffff;
+      border-bottom:2px solid #ffffff;
+
+      transform:translate(2px,2px);
+
+    }
+
+    /* CONTENT */
+
+    hr{
+      border:none;
+      border-top:2px solid #000;
+      margin:50px 0;
+    }
+
+    .section{
+      max-width:850px;
+      margin:auto;
+      margin-bottom:50px;
+    }
+
+    .section h2{
+      font-size:42px;
+      margin-bottom:25px;
+      font-weight:900;
+    }
+
+    .section p{
+  font-size:18px;
+  line-height:1.9;
+}
+
+    /* MOBILE */
+    .mobile-menu-btn{
+  display:none;
+}
+.system-panel{
+
+  position:absolute;
+
+  top:20px;
+  left:20px;
+
+  width:190px;
+
+  background:#c0c0c0;
+
+  border-top:2px solid #ffffff;
+  border-left:2px solid #ffffff;
+  border-right:2px solid #000000;
+  border-bottom:2px solid #000000;
+
+  z-index:998;
+
+}
+
+.system-header{
+
+  background:#000080;
+
+  color:white;
+
+  padding:6px 10px;
+
+  font-size:13px;
+
+  font-weight:bold;
+
+  letter-spacing:1px;
+
+  text-align:left;
+
+}
+
+.system-controls{
+
+  padding:12px;
+
+}
+
+.system-controls button{
+
+  width:100%;
+
+  height:42px;
+
+  background:#c0c0c0;
+
+  color:#0000aa;
+
+  font-family:"Courier New", monospace;
+
+  font-size:14px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  border-top:2px solid #ffffff;
+  border-left:2px solid #ffffff;
+  border-right:2px solid #000000;
+  border-bottom:2px solid #000000;
+
+}
+
+.system-controls button:active{
+
+  border-top:2px solid #000000;
+  border-left:2px solid #000000;
+  border-right:2px solid #ffffff;
+  border-bottom:2px solid #ffffff;
+
+  transform:translate(2px,2px);
+
+}
+.crt-monitor{
+
+  position:absolute;
+
+  top:20px;
+  right:25px;
+
+  width:240px;
+
+  height:220px;
+
+  background:#d6d6d6;
+
+  border-radius:18px;
+
+  border-top:6px solid #f5f5f5;
+  border-left:6px solid #f5f5f5;
+  border-right:6px solid #7d7d7d;
+  border-bottom:6px solid #7d7d7d;
+
+  box-shadow:
+    12px 12px 20px rgba(0,0,0,0.25),
+    inset -3px -3px 0 #8d8d8d,
+    inset 3px 3px 0 #ffffff;
+
+  padding:10px;
+
+}
+
+.crt-monitor::after{
+
+  content:"";
+
+  position:absolute;
+
+  bottom:-38px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:90px;
+  height:38px;
+
+  background:#c8c8c8;
+
+  border-top:4px solid #f5f5f5;
+  border-left:4px solid #f5f5f5;
+  border-right:4px solid #7d7d7d;
+  border-bottom:4px solid #7d7d7d;
+
+  border-radius:0 0 12px 12px;
+
+}
+
+.crt-monitor::before{
+
+  content:"";
+
+  position:absolute;
+
+  bottom:-58px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:150px;
+  height:16px;
+
+  background:#bdbdbd;
+
+  border-radius:50%;
+
+  box-shadow:
+    inset -2px -2px 0 #7d7d7d,
+    inset 2px 2px 0 #ffffff;
+
+}
+
+.crt-screen{
+
+  width:100%;
+
+  height:100%;
+
+  background:#000;
+
+  border-radius:18px;
+
+  border:8px solid #1a1a1a;
+
+  overflow:hidden;
+
+  position:relative;
+
+  font-family:"Courier New", monospace;
+
+  box-shadow:
+    inset 0 0 25px rgba(0,255,100,0.15),
+    inset 0 0 50px rgba(0,0,0,0.8);
+
+}
+
+.crt-screen::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:linear-gradient(
+    rgba(255,255,255,0.03) 50%,
+    transparent 50%
+  );
+
+  background-size:100% 4px;
+
+  pointer-events:none;
+
+}
+
+#crtContent{
+
+  position:absolute;
+
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  color:#00ff66;
+
+  font-size:11px;
+
+  line-height:1.5;
+
+  text-shadow:
+    0 0 4px #00ff66,
+    0 0 8px #00ff66;
+
+  white-space:pre-wrap;
+
+  overflow:hidden;
+
+}
+.no-signal{
+
+  position:absolute;
+
+  inset:0;
+
+  overflow:hidden;
+
+  background:#000;
+
+}
+
+.no-signal::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:-100%;
+  left:-100%;
+
+  width:300%;
+  height:300%;
+
+  background-image:
+
+    radial-gradient(red 1px, transparent 1px),
+    radial-gradient(lime 1px, transparent 1px),
+    radial-gradient(blue 1px, transparent 1px);
+
+  background-size:
+    10px 10px,
+    12px 12px,
+    14px 14px;
+
+  background-position:
+    0 0,
+    4px 4px,
+    8px 8px;
+
+  opacity:0.95;
+
+  animation:rgbNoise 0.15s infinite linear;
+
+}
+
+.no-signal::after{
+
+  content:"NO SIGNAL";
+
+  position:absolute;
+
+  bottom:10px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  color:white;
+
+  font-size:10px;
+
+  letter-spacing:2px;
+
+  background:rgba(0,0,0,0.7);
+
+  padding:2px 8px;
+
+  border:1px solid rgba(255,255,255,0.4);
+
+}
+
+@keyframes rgbNoise{
+
+  0%{
+    transform:translate(0,0);
+  }
+
+  20%{
+    transform:translate(-20px,10px);
+  }
+
+  40%{
+    transform:translate(15px,-12px);
+  }
+
+  60%{
+    transform:translate(-10px,18px);
+  }
+
+  80%{
+    transform:translate(18px,-8px);
+  }
+
+  100%{
+    transform:translate(0,0);
+  }
+
+}
+.warning-screen{
+
+  position:absolute;
+
+  inset:0;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:2px;
+
+  background:#000;
+
+  color:#ff2b2b;
+
+  font-weight:bold;
+
+  text-align:center;
+
+  text-shadow:
+    0 0 6px #ff0000,
+    0 0 14px #ff0000;
+
+  animation:warningBlink 0.7s infinite;
+
+}
+
+.warning-icon{
+
+  font-size:42px;
+
+  line-height:1;
+
+  margin:0;
+
+  padding:0;
+
+}
+
+.warning-text{
+
+  font-size:18px;
+
+  letter-spacing:3px;
+
+  line-height:1;
+
+  margin-top:-6px;
+
+}
+
+@keyframes warningBlink{
+
+  0%{
+    opacity:1;
+  }
+
+  50%{
+    opacity:0.2;
+  }
+
+  100%{
+    opacity:1;
+  }
+
+}
+
+.signal-lost{
+
+  position:absolute;
+
+  inset:0;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  background:#000;
+
+  color:#7CFFB2;
+
+  font-size:12px;
+
+letter-spacing:1px;
+
+  text-shadow:
+    0 0 4px #7CFFB2,
+    0 0 10px #7CFFB2;
+
+  text-align:center;
+  white-space:nowrap;
+
+}
+
+.crt-ascii{
+
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%) scaleX(0.58);
+
+  transform-origin:center;
+
+  font-size:7px;
+
+  line-height:1;
+
+  white-space:pre;
+
+  color:#7CFFB2;
+
+  letter-spacing:-0.6px;
+
+  text-shadow:
+  0 0 4px #7CFFB2,
+  0 0 10px #7CFFB2;
+
+}
+
+.crt-screen{
+
+  position:relative;
+
+  width:100%;
+
+  height:100%;
+
+  background:#000;
+
+  border-radius:10px;
+
+  overflow:hidden;
+
+  font-family:"Courier New", monospace;
+
+  box-shadow:
+    inset 0 0 35px rgba(0,255,100,0.18),
+    inset 0 0 60px rgba(0,0,0,0.95);
+
+}
+
+.crt-screen::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:linear-gradient(
+    rgba(255,255,255,0.03) 50%,
+    transparent 50%
+  );
+
+  background-size:100% 4px;
+
+  pointer-events:none;
+
+}
+
+.crt-cursor{
+  animation:blink 1s infinite;
+}
+
+    @media(max-width:900px){
+      .crt-monitor{
+  display:none;
+}
+
+  body{
+    padding:25px 14px;
+  }
+
+  .topbar{
+    position:absolute;
+    top:12px;
+    left:12px;
+  }
+  .desktop-menu{
+  display:none;
+}
+
+.mobile-menu-btn{
+  display:block;
+}
+
+  .sidebar-button{
+    padding:10px 14px;
+    font-size:14px;
+  }
+
+  .ascii{
+
+  font-size:5.2px;
+
+  line-height:1;
+
+  overflow-x:auto;
+
+  margin-top:10px;
+
+}
+  .tagline{
+    font-size:14px;
+    margin-top:10px;
+  }
+
+  .hero{
+    margin-bottom:45px;
+  }
+
+  .hero h1{
+    font-size:42px;
+    letter-spacing:2px;
+    margin-bottom:25px;
+  }
+
+  .menu-wrapper{
+    width:100%;
+  }
+
+  .menu-box{
+
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:10px;
+
+    padding:12px;
+
+  }
+
+  .menu-box button{
+
+    width:100%;
+    height:44px;
+
+    font-size:13px;
+
+  }
+
+  .section{
+
+    width:100%;
+
+    max-width:100%;
+
+    padding:0 4px;
+
+  }
+
+  .section h2{
+    font-size:28px;
+    margin-bottom:20px;
+  }
+
+  .section p{
+
+    font-size:16px;
+
+    line-height:1.8;
+
+  }
+
+  .sidebar{
+
+    width:220px;
+
+    padding:20px 15px;
+
+  }
+
+  .sidebar-title{
+    font-size:18px;
+  }
+
+  .sidebar button{
+
+    height:44px;
+
+    font-size:13px;
+
+  }
+  .section p{
+
+  font-size:16px;
+
+  line-height:1.8;
+
+}
+
+}
+
+  </style>
+
+</head>
+
+<body>
+    <div class="system-panel desktop-menu">
+
+  <div class="system-header">
+    PREMONOID.SYS
+  </div>
+
+  <div class="system-controls">
+
+    <button onclick="toggleSidebar()">MENU</button>
+
+  </div>
+
+</div>
+
+</div>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar" id="sidebar">
+
+    <div class="sidebar-title">
+      PREMONOID.EXE
+    </div>
+
+    <button>ARCHIVE</button>
+    <button>LABS</button>
+    <button>READING LIST</button>
+    <button>INSPIRATIONS</button>
+    <button>TIMELINE</button>
+    <button>BOOKMARKS</button>
+    <button>THOUGHTS</button>
+    <button>FUTURE IDEAS</button>
+    <button>SETUP</button>
+    <button>WALLPAPERS</button>
+
+  </div>
+
+  <div class="container">
+    <div class="crt-monitor">
+
+  <div class="crt-screen" id="crtScreen">
+
+    <div id="crtContent"></div>
+
+  </div>
+
+</div>
+
+    <!-- ASCII -->
+
+    <div class="ascii">
+██████╗ ██████╗ ███████╗███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗ ██╗██████╗
+██╔══██╗██╔══██╗██╔════╝████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗██║██╔══██╗
+██████╔╝██████╔╝█████╗  ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║██║██║  ██║
+██╔═══╝ ██╔══██╗██╔══╝  ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║██║██║  ██║
+██║     ██║  ██║███████╗██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝██║██████╔╝
+╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝ ╚═╝╚═════╝
+    </div>
+
+    <!-- TYPING -->
+
+    <div class="tagline">
+
+      <span id="typing-text"></span>
+      <span class="cursor">█</span>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <h1>PREMONOID</h1>
+
+      <!-- NAVBAR -->
+
+      <div class="menu-wrapper">
+
+        <div class="menu-box">
+
+          <button>WHOAMI</button>
+          <button>PROJECTS</button>
+          <button>BLOG</button>
+          <button>DEVLOG</button>
+          <button>REPOSITORY</button>
+          <button>NOW</button>
+          <button>CONTACT</button>
+          <button class="mobile-menu-btn" onclick="toggleSidebar()">
+  ☰ MENU
+</button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <hr>
+
+    <!-- ABOUT -->
+
+    <section class="section">
+
+      <h2>> about me</h2>
+
+      <p>
+        hey, i'm prem kumar — a b.tech cse student deeply interested in
+        technology, artificial intelligence, systems, and the future
+        of how humans interact with machines.
+      </p>
+
+      <br>
+
+      <p>
+        my interest in technology started long before i learned how to code.
+        growing up, i was always fascinated by futuristic systems and ideas —
+        self-driving cars, automated environments, intelligent machines,
+        and technologies that once felt far beyond everyday reality.
+      </p>
+
+      <br>
+
+      <p>
+        even before understanding the engineering behind them,
+        i was deeply interested in the fact that human imagination
+        could continuously push beyond existing limits and eventually
+        turn impossible ideas into real-world systems.
+      </p>
+
+      <br>
+
+      <p>
+        over time, that curiosity slowly turned into a passion for learning,
+        building, and experimenting with technology. today i actively explore
+        programming, web development, artificial intelligence, machine learning,
+        and different technologies that help me think beyond current limits.
+      </p>
+
+      <br>
+
+      <p>
+        what excites me most is not just one specific field,
+        but the idea of combining multiple technologies together
+        to create completely new ecosystems and experiences.
+        things like ai-powered systems, automated environments,
+        intelligent infrastructure, and futuristic human-machine interactions
+        genuinely fascinate me because they push imagination closer to reality.
+      </p>
+
+      <br>
+
+      <p>
+        i enjoy building projects not only to improve my skills,
+        but to understand how systems work, solve meaningful problems,
+        and turn ideas into something real.
+        for me, learning has always been deeply connected with building.
+        whenever i learn something new, my first thought is usually:
+        “what can i create with this?”
+      </p>
+
+      <br>
+
+      <p>
+        i also deeply respect the engineers, researchers, and developers
+        whose curiosity and sacrifices helped build the modern world we live in today.
+        from the early internet era to modern ai systems,
+        every generation of technology exists because someone refused
+        to stop imagining what was possible.
+      </p>
+
+      <br>
+
+      <p>
+        premonoid is my personal space on the internet —
+        a documentation of my journey, thoughts, experiments,
+        projects, curiosity, and growth over time.
+      </p>
+
+      <br>
+
+      <p>
+        maybe <b>curiosity is humanity’s greatest technology</b> —
+        the reason we continue to build,
+        evolve, and imagine beyond current limits.
+      </p>
+
+    </section>
+
+  </div>
+
+  <!-- TYPING EFFECT -->
+
+  <script>
+
+    const text = "building on the internet.";
+    const typingText = document.getElementById("typing-text");
+
+    let index = 0;
+
+    function type(){
+
+      if(index < text.length){
+
+        typingText.innerHTML += text.charAt(index);
+
+        index++;
+
+        setTimeout(type, 90);
+
+      }
+
+    }
+
+    type();
+
+  </script>
+
+  <!-- SIDEBAR -->
+   
+
+  <script>
+
+  const sidebar = document.getElementById("sidebar");
+
+  function toggleSidebar(){
+
+    sidebar.classList.toggle("active");
+
+  }
+
+  document.addEventListener("click", function(event){
+
+  const isClickInsideSidebar = sidebar.contains(event.target);
+
+  const isMenuButton =
+    event.target.closest(".system-controls button") ||
+    event.target.closest(".mobile-menu-btn");
+
+  if(!isClickInsideSidebar && !isMenuButton){
+
+    sidebar.classList.remove("active");
+
+  }
+
+});
+
+</script>
+<script>
+
+const crt = document.getElementById("crtContent");
+
+const asciiPremonoid = `
+██████╗ ██████╗ ███████╗███╗   ███╗ ██████╗ ███╗   ██╗ ██████╗ ██╗██████╗
+██╔══██╗██╔══██╗██╔════╝████╗ ████║██╔═══██╗████╗  ██║██╔═══██╗██║██╔══██╗
+██████╔╝██████╔╝█████╗  ██╔████╔██║██║   ██║██╔██╗ ██║██║   ██║██║██║  ██║
+██╔═══╝ ██╔══██╗██╔══╝  ██║╚██╔╝██║██║   ██║██║╚██╗██║██║   ██║██║██║  ██║
+██║     ██║  ██║███████╗██║ ╚═╝ ██║╚██████╔╝██║ ╚████║╚██████╔╝██║██████╔╝
+╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝ ╚═╝╚═════╝
+`;
+
+const logs = [
+  "Booting system processes...",
+  "Installing .exe package",
+  "q_buf.alloc()",
+  "hdr.sync(0x7A3F)",
+  "tmp.node.link",
+  "ghost.proc.init",
+  "Running Driver functions...",
+  "null.map.exec",
+  "entropy++",
+  "mem.shift()",
+  "IPv4 config established...",
+  "kpanic=false",
+  "void.render",
+  "proxy.bind()",
+  "syscache.flush",
+  "Connecting to host domain...",
+  "delta.kar",
+  "glyph.load",
+  "offset.patch",
+  "linux driver unauthorised...",
+  "watchdog.off",
+  "thread.spawn",
+  "quantum.sync",
+  "checking environment variables...",
+  "stack.rewire",
+  "hash.rebuild",
+  "sector.null",
+  "frame.inject",
+  "signal.route",
+  "config browser statements",
+  "core.detach",
+  "loop.recursive",
+  "temporal.lock",
+  "sys_override",
+  "trace.hide",
+  "kernel.rebase",
+  "packet.mirror",
+  "node.unstable",
+  "connecting to server...",
+  "echo.disable",
+  "reality.patch",
+  "unknown.exec",
+  "Server request denied!"
+
+];
+
+function showNoSignal(){
+
+  crt.innerHTML = `
+  <div class="no-signal"></div>
+`;
+
+  setTimeout(showBoot, 10000);
+
+}
+
+function showBoot(){
+
+  crt.innerHTML = "";
+
+  setTimeout(() => {
+
+    crt.innerHTML =
+  `<div style="padding:12px;">
+    <div class="crt-ascii">${asciiPremonoid}</div>
+  </div>`;
+
+    setTimeout(showLogs, 4000);
+
+  }, 4000);
+
+}
+
+function showLogs(){
+
+  crt.innerHTML = `<div style="padding:12px;"></div>`;
+
+  let index = 0;
+
+  const interval = setInterval(() => {
+
+    crt.innerHTML += logs[index] + "<br>";
+
+    crt.scrollTop = crt.scrollHeight;
+
+    index++;
+
+    if(index >= logs.length){
+
+      clearInterval(interval);
+
+      setTimeout(() => {
+
+        showWarning();
+
+      }, 1500);
+
+    }
+
+  }, 1200);
+
+}
+
+function showWarning(){
+
+  crt.innerHTML = `
+    <div class="warning-screen">
+
+      <div class="warning-icon">⚠</div>
+
+      <div class="warning-text">
+        WARNING
+      </div>
+
+    </div>
+  `;
+
+  setTimeout(showSignalLost, 10000);
+
+}
+
+function showSignalLost(){
+
+  crt.innerHTML = `
+    <div class="signal-lost">
+      SIGNAL LOST
+    </div>
+  `;
+
+  setTimeout(showNoSignal, 3000);
+
+}
+
+showNoSignal();
+
+</script>
+
+</body>
+
+</html>
